@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Vocal Separator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-wave-square"></i> PROFESSIONAL VOCAL SEPARATOR</h1>
+            <p>Upload a song to separate vocals from instrumental</p>
+        </header>
+
+        <div class="upload-section">
+            <div class="upload-box" id="uploadBox">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Drag & Drop your audio file here</p>
+                <p>or</p>
+                <input type="file" id="audioFile" accept="audio/*" hidden>
+                <button class="btn-primary" onclick="document.getElementById('audioFile').click()">Browse Files</button>
+                <p class="formats">Supported formats: MP3, WAV, FLAC, OGG</p>
+            </div>
+            <div class="progress-container" id="progressContainer" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress" id="progressBar"></div>
+                </div>
+                <div class="loading-container">
+                    <div class="loading-spinner" id="loadingSpinner"></div>
+                    <div class="loading-phrases" id="loadingPhrases">Initializing audio processing</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="player-section" id="playerSection" style="display: none;">
+            <div class="track-info">
+                <h2 id="trackName">Track Name</h2>
+                <div class="visualizer">
+                    <canvas id="visualizer"></canvas>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="time-display">
+                    <span id="currentTime">0:00</span>
+                    <span id="totalTime">0:00</span>
+                </div>
+                <input type="range" id="seekSlider" class="seek-slider" value="0" max="100">
+                
+                <div class="control-buttons">
+                    <button id="playPauseBtn" class="control-btn" disabled><i class="fas fa-play"></i></button>
+                    <button id="replayBtn" class="control-btn" disabled><i class="fas fa-redo"></i></button>
+                </div>
+            </div>
+
+            <div class="mixer">
+                <div class="volume-control">
+                    <label for="vocalsVolume">VOCALS</label>
+                    <input type="range" id="vocalsVolume" class="volume-slider" min="0" max="10" value="5" orient="vertical">
+                    <span id="vocalsValue" class="volume-value">5</span>
+                </div>
+                <div class="volume-control">
+                    <label for="instrumentalVolume">INSTRUMENTAL</label>
+                    <input type="range" id="instrumentalVolume" class="volume-slider" min="0" max="10" value="5" orient="vertical">
+                    <span id="instrumentalValue" class="volume-value">5</span>
+                </div>
+            </div>
+
+            <div class="download-section">
+                <a id="downloadVocals" class="download-btn" href="#"><i class="fas fa-download"></i> DOWNLOAD VOCALS</a>
+                <a id="downloadInstrumental" class="download-btn" href="#"><i class="fas fa-download"></i> DOWNLOAD INSTRUMENTAL</a>
+            </div>
+        </div>
+
+        <div class="error-container" id="errorContainer" style="display: none;">
+            <p id="errorMessage"></p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
