@@ -1,0 +1,14 @@
+# Create .gitignore
+echo "__pycache__/" > .gitignore
+echo "*.pyc" >> .gitignore
+echo "*.pyo" >> .gitignore
+echo "*.pyd" >> .gitignore
+echo ".Python" >> .gitignore
+echo "venv/" >> .gitignore
+echo "env/" >> .gitignore
+echo ".env" >> .gitignore
+echo ".venv" >> .gitignore
+echo "uploads/*" >> .gitignore
+echo "separated_output/*" >> .gitignore
+echo ".DS_Store" >> .gitignore
+echo "Thumbs.db" >> .gitignore
