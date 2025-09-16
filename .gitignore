@@ -1,0 +1,11 @@
+# Ignore everything
+*
+
+# But not these directories
+!electron/
+!static/
+!templates/
+
+# Inside those, you may still want to ignore build artifacts:
+static/uploads/
+static/**/__pycache__/

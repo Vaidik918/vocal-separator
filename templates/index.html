@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>AI Audio Separator</title>
+    <!-- Update these paths to match your static folder structure -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <!-- FontAwesome for upload and play icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Audio Separator</h1>
+            <p>Easily split your audio into vocals and instrumentals!</p>
+        </header>
+        <section class="upload-section">
+            <div id="uploadBox" class="upload-box">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Drag & drop or click to select an audio file</p>
+                <input type="file" id="audioFile" accept="audio/*" style="display:none;" />
+                <div class="formats">Supported: .mp3, .wav, .flac, .ogg, etc.</div>
+            </div>
+        </section>
+
+        <section class="progress-container" id="progressContainer" style="display:none;">
+            <div class="loading-container">
+                <div class="loading-spinner" id="loadingSpinner"></div>
+                <div class="loading-phrases" id="loadingPhrases">Uploading audio...</div>
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </section>
+
+        <section id="playerSection" class="player-section" style="display:none;">
+            <div class="track-info">
+                <h2 id="trackName">Track Name</h2>
+            </div>
+            <canvas id="visualizer" class="visualizer"></canvas>
+            <div class="controls">
+                <div class="time-display">
+                    <span id="currentTime">0:00</span>
+                    <span id="totalTime">0:00</span>
+                </div>
+                <input type="range" id="seekSlider" min="0" value="0" class="seek-slider" disabled />
+                <div class="control-buttons">
+                    <button id="replayBtn" class="control-btn" disabled title="Replay"><i class="fas fa-undo"></i></button>
+                    <button id="playPauseBtn" class="control-btn" disabled title="Play/Pause"><i class="fas fa-play"></i></button>
+                </div>
+            </div>
+            <div class="mixer">
+                <div class="volume-control">
+                    <label for="vocalsVolume">Vocals</label>
+                    <input type="range" id="vocalsVolume" min="0" max="10" value="7" class="volume-slider" />
+                    <div class="volume-value" id="vocalsValue">7</div>
+                </div>
+                <div class="volume-control">
+                    <label for="instrumentalVolume">Instrumental</label>
+                    <input type="range" id="instrumentalVolume" min="0" max="10" value="7" class="volume-slider" />
+                    <div class="volume-value" id="instrumentalValue">7</div>
+                </div>
+            </div>
+            <div class="download-section">
+                <a id="downloadVocals" class="download-btn" href="#" download>
+                    <i class="fas fa-download"></i> Download Vocals
+                </a>
+                <a id="downloadInstrumental" class="download-btn" href="#" download>
+                    <i class="fas fa-download"></i> Download Instrumental
+                </a>
+            </div>
+        </section>
+
+        <div class="error-container" id="errorContainer">
+            <span id="errorMessage"></span>
+        </div>
+    </div>
+    <!-- Updated JS path -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
